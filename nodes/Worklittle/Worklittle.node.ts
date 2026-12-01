@@ -1,11 +1,6 @@
 import { NodeConnectionTypes, type INodeType, type INodeTypeDescription } from 'n8n-workflow';
 import { candidateFields, candidateOperations } from './resources/candidate';
-import {
-	candidateApplicationFields,
-	candidateApplicationOperations,
-} from './resources/candidateApplication';
 import { jobFields, jobOperations } from './resources/job';
-import { jobApplicationFields, jobApplicationOperations } from './resources/jobApplication';
 import { jobListingFields, jobListingOperations } from './resources/jobListing';
 
 export class Worklittle implements INodeType {
@@ -37,23 +32,17 @@ export class Worklittle implements INodeType {
 				noDataExpression: true,
 				options: [
 					{ name: 'Candidate', value: 'candidate' },
-					{ name: 'Candidate Application', value: 'candidateApplication' },
 					{ name: 'Job', value: 'job' },
-					{ name: 'Job Application', value: 'jobApplication' },
 					{ name: 'Job Listing', value: 'jobListing' },
 				],
 				default: 'job',
 			},
 			...jobOperations,
 			...jobFields,
-			...jobApplicationOperations,
-			...jobApplicationFields,
 			...candidateOperations,
 			...candidateFields,
 			...jobListingOperations,
 			...jobListingFields,
-			...candidateApplicationOperations,
-			...candidateApplicationFields,
 		],
 	};
 }

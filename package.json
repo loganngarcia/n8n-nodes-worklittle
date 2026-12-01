@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-worklittle",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "n8n nodes for Worklittle. Search open jobs, apply to jobs for the user with AI, and manage Worklittle Business candidates, job listings and applications.",
   "license": "MIT",
   "homepage": "https://docs.worklittle.com",

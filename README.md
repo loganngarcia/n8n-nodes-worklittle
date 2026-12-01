@@ -28,28 +28,22 @@ n8n checks the key when you save the credential. Requests go to `https://api.wor
 ### Job
 
 - **Search** open jobs by keywords, title, company, remote and workplace type, sorted by newest, oldest, relevance or salary. Turn on **Return All** to page through every result.
+- **Apply** to a job for the user by job ID or job link. Worklittle fills out and submits the employer's form using the profile and resume of the person who owns the API key. Turn on **Test Run** to try it for free without sending anything to an employer.
+- **Get Application** to see the status of an application you started.
 - **Get** one job with its full description.
 - **Get Market Stats** for counts by employment and workplace type plus the top hiring companies.
-
-### Job Application
-
-- **Apply** to a job for the user by job ID or job link. Worklittle fills out and submits the employer's form using the profile and resume of the person who owns the API key. Turn on **Test Run** to try it for free without sending anything to an employer.
-- **Get** the status of an application you started.
 
 ### Candidate (Worklittle Business)
 
 - **Create** a candidate on one of your job listings.
 - **Add Note** to a candidate.
 - **Get Many** candidates, with search, stage and job listing filters.
+- **Get Many Applications** to your job listings, filtered by job listing, candidate or stage.
+- **Move Application Stage** to move an application to another hiring stage, with an option to send that stage's email.
 
 ### Job Listing (Worklittle Business)
 
 - **Create** a job listing on your careers page, with location, salary, employment type and workplace type.
-
-### Candidate Application (Worklittle Business)
-
-- **Get Many** applications to your job listings, filtered by job listing, candidate or stage.
-- **Move Stage** to move an application to another hiring stage, with an option to send that stage's email.
 
 The Worklittle node can also be used as a tool by the n8n AI Agent node.
 
@@ -67,11 +61,11 @@ The first check after you turn a workflow on records what already exists, so old
 
 **Send new remote nurse jobs to Slack.** Add a Worklittle Trigger with the **New Job** event, keywords `registered nurse` and **Remote Only** on. Connect a Slack node that posts the job `title`, `company.name` and `apply_url`.
 
-**Apply to new matching jobs for the user.** Add a Worklittle Trigger with the **New Job** event. Connect a Worklittle node with resource **Job Application**, operation **Apply** and the Job ID set to `{{ $json.id }}`. Keep **Test Run** on until the workflow looks right.
+**Apply to new matching jobs for the user.** Add a Worklittle Trigger with the **New Job** event. Connect a Worklittle node with resource **Job**, operation **Apply** and the Job ID set to `{{ $json.id }}`. Keep **Test Run** on until the workflow looks right.
 
 **Add form leads as candidates.** Connect an n8n Form Trigger to a Worklittle node with resource **Candidate** and operation **Create**. Map the name and email fields and pick the job listing ID.
 
-**Move strong applicants forward.** Add a Worklittle Trigger with the **New Application** event. Use an IF node on any field, then a Worklittle node with **Candidate Application**, **Move Stage** and the stage key `interview`.
+**Move strong applicants forward.** Add a Worklittle Trigger with the **New Application** event. Use an IF node on any field, then a Worklittle node with **Candidate**, **Move Application Stage** and the stage key `interview`.
 
 ## Compatibility
 
