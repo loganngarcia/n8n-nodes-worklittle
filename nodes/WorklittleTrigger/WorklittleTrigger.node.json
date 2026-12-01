@@ -1,0 +1,10 @@
+{
+	"node": "n8n-nodes-worklittle.worklittleTrigger",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Productivity"],
+	"resources": {
+		"credentialDocumentation": [{ "url": "https://docs.worklittle.com/jobs/get-started/api-keys" }],
+		"primaryDocumentation": [{ "url": "https://docs.worklittle.com/jobs/api/search-jobs" }]
+	}
+}
